@@ -1,0 +1,30 @@
+# Action Ignites Mouse Spiking Time Asymmetry While Reversible Controls Reproduce Its Predictive Hierarchy
+
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (First version: December 18, 2026; 2026-12-18, 10:05 UTC)  
+**Preprint:** [Zenodo (latest version): 10.5281/zenodo.25377075](https://doi.org/10.5281/zenodo.25377075) · [v1 record: 10.5281/zenodo.25377076](https://doi.org/10.5281/zenodo.25377076)
+
+[Read the v1 paper](paper/mouse_spiking_time_asymmetry_v1.pdf) · [v1 LaTeX source](paper/mouse_spiking_time_asymmetry_v1.tex) · [Companion replay archive](whole_brain_arrow_replay_archive.tar.gz)
+
+## Abstract
+
+We map empirical finite-lag Gaussian pair time-reversal asymmetry (ΔA_τ, τ = 20 ms), inter-regional asymmetry (ΔA_inter, Q_XY), and regularized one-step predictive asymmetry (ΔT_{X→Y}) across two mouse Neuropixels atlases totaling 1,406 populations (891 International Brain Laboratory [IBL], 10 CCFv3 divisions, 132 mice, 12 labs; 515 Allen Visual Coding, 4 divisions, 58 mice) and 2,567 simultaneous region pairs (654 IBL strictly different-probe, 1,913 Allen distinct dominant-probe), using exploratory cluster-aware inference without prior registration or familywise error control. First, during active IBL movement, unadjusted comparisons rank isocortex 10th of 10 divisions (paired non-isocortex 2.04×, p = 0.0166; strict subcortex 2.01×, p = 0.0138), whereas log10 firing-rate adjustment collapses strict subcortex (1.04×, p = 0.839) while keeping allocortical hippocampal formation (HPF, 2.44×, p = 7.05 × 10⁻⁶; persistent across strict QC, rank OLS, nested lab+mouse model, and 6/6 (N,K) point estimates with p ≤ 0.017 in 5/6) and olfactory areas (OLF, 3.31×, (N,K)-sensitive) elevated and cerebellum lowered (0.39×). In a 50-population IBL control (20 paired mice), coupled time-reversible VAR(1) calibration (ρ = 0.9992 vs. shuffle excess), train-half-fitted split-half cv-LLR (50/50 populations, 20/20 mice > 0, p = 1.91 × 10⁻⁶), and simultaneous gain/latency residualization (glres), reversible calibration, and per-epoch firing-rate control preserve the compartment-by-state interaction (t(19) = +3.01, p_wild = 0.0106); however, simulation shows these stationary and first-order controls do not exclude shared trial-gain variability across neurons with staggered latencies, so event-locked elevations measure empirical finite-lag covariance asymmetry rather than proving recurrent nonequilibrium dynamics. Second, in Allen spontaneous gray-screen epochs on exact 40-bin contiguous chunks (483 populations, 54 mice; lacking trial locking, though running transitions and arousal-coupled gain fluctuations remain potential nonstationary sources), visual isocortex drops during running on odd/even cv_matched (Δ = −0.00261, p = 4.22 × 10⁻⁴; secondary fitted-VAR(1) rev_ex p = 0.0044 with a stability-cap drift caveat; earlier 2-s shuffle kl_ex p = 0.828), while HPF surges (Δ = +0.0640, p = 3.35 × 10⁻⁸) and thalamus+midbrain (TH+MB) diverges positively after per-epoch firing-rate adjustment (t(53) = +3.97, p_wild = 0.0003); under 4–12 Hz bandstop filtering, HPF > isocortex persists during running (p = 3.75 × 10⁻⁴; FR-adjusted t(53) = +3.27, p_wild = 0.0029), whereas adding collinear pre-filter theta power (ρ = +0.754, p_t = 0.463), standalone running shifts in visual isocortex (p = 0.320), HPF (p = 0.228), and TH+MB (p = 0.143; Wilcoxon, while pooled Non-Iso still rises, p = 0.0112), and locomotion-by-division interactions (p_t = 0.13–0.47) are undetected. Third, across 654 deterministically seeded IBL pairs (83 mice), ΔA_inter surges 2.81× during action (p = 7.33 × 10⁻¹²; 40-mouse, 188-pair exact 0.50 s glres + coupled-reversible VAR(1) + epoch-FR t(39) = +6.53, p_wild = 10⁻⁴, with glres pair median near reversible baseline at quiescent inter-trial interval, Z = +0.07), whereas across 542 cross-division pairs an apparent caudal-to-rostral ΔT gradient (ρ = +0.580) is closely reproduced by a matched time-reversible Gaussian control (Q_τ ≡ 0, ρ = +0.582, pair-by-pair ρ = +0.922); the non-identified difference ΔT_obs − ΔT_rev is weak on all 542 pairs (ρ = +0.211, FR-adjusted OLS p = 0.011) and inconclusive on 462 ontology-non-nested pairs (OLS p = 0.250; 8/10 dyadic seeds crossing zero), and IBL pairs with Harris (2019) hierarchy scores (n = 76) show no reliable alignment (OLS p ≥ 0.348), providing no standalone evidence for a directed nonequilibrium hierarchy.
+
+## Reproducing the Analyses
+
+The companion offline replay archive [`whole_brain_arrow_replay_archive.tar.gz`](whole_brain_arrow_replay_archive.tar.gz) (SHA-256 `cde545da901c24f462ca13d4933646311cec2709fda2391fe5930f64f6aa4232`, 67 verified files) holds the frozen per-population and per-pair score tables (`data/`), `MASTER_LEDGER.json`, manifest files, proposition and counterexample verification suite (`verify_theorems.py`), full offline statistical replay (`replay_all.py`), figure generator (`make_all_figures.py`), and upstream raw-spike extraction and analysis snapshots (`upstream_pipelines/`). Its internal README refers to this paper by its working title, *Brain-Wide Map, State-Dependent Modulation, and Inter-Regional Covariance Asymmetry of Spiking Activity Across Two Mouse Neuropixels Atlases*.
+
+```sh
+sha256sum whole_brain_arrow_replay_archive.tar.gz   # expect cde545da901c24f462ca13d4933646311cec2709fda2391fe5930f64f6aa4232
+tar -xzf whole_brain_arrow_replay_archive.tar.gz
+cd archive
+sha256sum -c SHA256SUMS
+pip install -r requirements.txt
+python3 -B replay_all.py
+```
+
+These commands run completely offline (zero network access, ~30–90 s) and verify all propositions, 13 counterexamples/simulations, Tables 1–3, cluster-aware statistical checks, and Figures 1–4 against `data/MASTER_LEDGER.json`. Upstream extraction from the public IBL Brain-Wide Map and Allen Brain Observatory Visual Coding Neuropixels datasets is documented in `data/PROVENANCE.md` and `upstream_pipelines/`.
+
+## Rights
+
+Copyright © 2026 Dave Goel. All rights reserved.
