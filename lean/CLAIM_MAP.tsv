@@ -1,0 +1,50 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
+Section 2 setup: Lambda_p(tau) is positive definite when Gamma_f is	74	SpikingTimeAsymmetry.setup_lambdaP_posDef	PROVED	Lambda_p is the average of the Schur complements of Gamma_f and Gamma_b, both positive definite.
+Section 2: at finite lag Q_tau differs from A_tau in general (2D OU example, A_0.5 = 0.201929 vs Q_0.5 = 0.164575 nats/step)	74	SpikingTimeAsymmetry.setup_finite_lag_example	PROVED	Both values agree with the printed six decimals (error < 5e-7), so Q_0.5 != A_0.5; A satisfies the stationary Lyapunov equation and Gamma_f is positive definite.
+Section 2: a moment-matched Gaussian divergence does not lower-bound non-Gaussian path KL (mixture counterexample)	77	SpikingTimeAsymmetry.setup_mixture_counterexample	PROVED	Stated for the pair law (x_t, x_{t+tau}): the mixture has second moments Gamma_f, its time-reversed pair law is the mixture built from Gamma_b, and its divergence is eps * A_tau; not stated for whole trajectories.
+Section 2: empirical atlas outputs are ridge-regularized second-order Gaussian trace scores	77		NOT COUNTED	Description of the empirical pipeline, not a mathematical claim.
+Proposition 1(a): P^2 = I and det Gamma_b = det Gamma_f	83	SpikingTimeAsymmetry.prop_1a_det	PROVED	For every pair covariance matrix.
+Proposition 1(a), Eq. (1): 1/2 Tr(Gamma_b^-1 Gamma_f - I) = 1/2 Tr(Gamma_b^-1 (Gamma_f - Gamma_b))	85	SpikingTimeAsymmetry.prop_1a_trace_form	PROVED	
+Proposition 1(a), Eq. (1): the closed-form Gaussian KL(p_f || p_b) equals A_tau (the log-determinant term vanishes)	83-85	SpikingTimeAsymmetry.prop_1a_gaussKL	PROVED	gaussKL is the closed form 1/2[Tr(S2^-1 S1) - dim + log(det S2 / det S1)].
+Proposition 1(a): standard closed form of the Kullback-Leibler divergence between centered nondegenerate Gaussian measures	83	SpikingTimeAsymmetry.prop_1a_gaussian_klDiv	PROVED	For any finite dimension, with Mathlib's multivariateGaussian and klDiv (natural logarithm).
+Proposition 1(a), Eq. (1): A_tau = KL(p_f || p_b) for the Gaussian measures N(0, Gamma_f), N(0, Gamma_b)	83-85	SpikingTimeAsymmetry.prop_1a_klDiv	PROVED	Uses the closed form proved in prop_1a_gaussian_klDiv.
+Proposition 1(a), Eq. (1): A_tau >= 0	85	SpikingTimeAsymmetry.prop_1a_nonneg	PROVED	
+Proposition 1(a): A_tau = 0 if and only if Q_tau = 0	87	SpikingTimeAsymmetry.prop_1a_eq_zero_iff	PROVED	
+Proposition 1(a): vanishing at one lag does not imply process-wide detailed balance	87		not formalized	A remark without a printed construction; not formalized here.
+Proposition 1(b): A = (-D + Q) Sigma_0^-1 under the stationary Lyapunov equation	88	SpikingTimeAsymmetry.prop_1b_drift	PROVED	
+Proposition 1(b), Eq. (2): lim_{tau->0+} Q_tau / tau = Phi_OU	90	SpikingTimeAsymmetry.prop_1b_limit_rotScore	PROVED	The stationary OU lag covariance is Sigma_tau = Sigma_0 exp(tau A^T) (definition ouLagCov); Sigma_0, D positive definite with A Sigma_0 + Sigma_0 A^T = -2D.
+Proposition 1(b), Eq. (2): lim_{tau->0+} A_tau / tau = Phi_OU	90	SpikingTimeAsymmetry.prop_1b_limit_pairAsym	PROVED	Same setting as the previous row.
+Proposition 1(b), Eq. (2): Tr(D^-1 Q Sigma_0^-1 Q^T) = ||D^-1/2 Q Sigma_0^-1/2||_F^2	90	SpikingTimeAsymmetry.prop_1b_frobenius	PROVED	For any symmetric invertible square roots of D and Sigma_0.
+Proposition 1(c): M = Gamma_b^-1 - Gamma_f^-1 is P-odd, and Tr(M H) = 0 for swap-invariant H	96	SpikingTimeAsymmetry.prop_1c_parity	PROVED	
+Proposition 1(c): E[cv-LLR_{A,B}(tau)] = 0 for independent halves with swap-invariant expected fitted estimators	96	SpikingTimeAsymmetry.prop_1c_expectation	PROVED	Integrability of the entries of Gamma_f^(A), Gamma_f^(B), M^(A), M^(B) is assumed directly; the paper's uniform lower eigenvalue bound on the assembled Gamma_f controls only the inverse terms M, not the Gamma entries.
+Proposition 1(c), Counterexample (i): 8-state periodic path with exact lag-one reversibility, strictly SPD fits, and exact expected split-half LLR 1/5	96	SpikingTimeAsymmetry.prop_1c_counterexample_i	PROVED	Exact rational computation over the 8 x 8 equally likely phase pairs.
+Proposition 1(c), Counterexample (ii): pooled-mean subtraction forces r_1 = -r_2 and collapses cv-LLR to the plug-in divergence >= 0	96	SpikingTimeAsymmetry.prop_1c_counterexample_ii	PROVED	For two halves sharing one positive definite fitted pair covariance; the collapsed value is >= 0, and it is 0 exactly when Q_tau = 0 (prop_1a_eq_zero_iff).
+Proposition 1(c): reported numbers 0.0630 nats, +0.00223 +- 0.00041, +0.00023 +- 0.00039, Check 12c	96		NOT COUNTED	Outputs of numerical runs and simulations.
+Proposition 1(c): pooled weights and multi-split medians do not inherit the single-split proof; classification of empirical split-half outputs	96		NOT COUNTED	Scope remarks on the empirical estimators.
+Proposition 1(d): array-level independence with within-condition exchangeability is sufficient for permutation invariance	97	SpikingTimeAsymmetry.prop_1d_sufficient	PROVED	For any finite family of independent arrays and any law-preserving measurable maps.
+Proposition 1(d): within-trial independence alone is insufficient (fair bits; probabilities 1, 1/2, 3/4)	97, 105	SpikingTimeAsymmetry.prop_1d_bits	PROVED	
+Proposition 1(d): fixed-time pointwise independence is insufficient (A_1 = 4/3 nats); a copied 4/3-nat draw has zero marginal divergences	97	SpikingTimeAsymmetry.prop_1d_pointwise_counterexample	PROVED	At covariance level: Gamma_f = C C^T for independent standard normal coordinates (A, B, E, F). The row proves the joint score 4/3 and the zero marginal scores; that copying one draw into every trial leaves the array permutation-invariant is not coded.
+Proposition 1(d): under the array-level product model cross-neuron lag covariance vanishes	97	SpikingTimeAsymmetry.prop_1d_product_cov	PROVED	
+Proposition 1(d): trial permutation preserves each neuron's trial multiset, PSTH, variance envelope and autocorrelation	97	SpikingTimeAsymmetry.prop_1d_pointwise_preserved	PROVED	
+Proposition 1(d): exact covariance preservation for the algebraic symmetrization Gamma_rev	97	SpikingTimeAsymmetry.prop_2b_gammaRev	PROVED	Same row as Proposition 2(b).
+Proposition 1(d): simulation results (Z = -0.99, Checks 12, 12b, 13) and the scope statement they support	97		NOT COUNTED	Outputs of simulations.
+Proposition 2(a): independence of probe arrays with exchangeability of the probe-Y array is sufficient for probe-Y permutation invariance	105	SpikingTimeAsymmetry.prop_2a_sufficient	PROVED	
+Proposition 2(a): population Gaussian KL is additive under a product pair law	105	SpikingTimeAsymmetry.prop_2a_additive	PROVED	Block-diagonal lag-0 and lag-tau covariances.
+Proposition 2(a): fitted Delta A_inter is evaluated relative to cross-probe shuffles	105		NOT COUNTED	Description of the empirical method.
+Proposition 2(b): Q_XY(tau) vanishes under detailed balance	106	SpikingTimeAsymmetry.prop_2b_qXY_zero	PROVED	Detailed balance at lag tau: Sigma_tau = Sigma_tau^T.
+Proposition 2(b): Delta T is strictly antisymmetric	108-110	SpikingTimeAsymmetry.prop_2b_deltaT_antisymm	PROVED	
+Proposition 2(b): Delta T can be nonzero under exact detailed balance (Delta T_{1->2} = -0.02655 nats)	110	SpikingTimeAsymmetry.prop_2b_reversible_var	PROVED	Exact value 1/2 log(55/58).
+Proposition 2(b): Gamma_rev is positive definite, has Q_tau = 0 and preserves the lag-zero blocks	110	SpikingTimeAsymmetry.prop_2b_gammaRev	PROVED	
+Proposition 2(b): Gamma_rev preserves the symmetric within-region lag blocks and the XY block of the symmetric lag matrix, also when dim X != dim Y	110	SpikingTimeAsymmetry.prop_2b_gammaRev_blocks	PROVED	
+Proposition 2(b): symmetrization drops I_self(X) from -ln(0.84) = 0.17435 nats to 0 in the 4D example	110	SpikingTimeAsymmetry.prop_2b_isSelf_example	PROVED	
+Proposition 2(b): Delta T_obs - Delta T_rev is not an identified time-odd decomposition (Delta T_rev = 0, Delta T_obs(M) = Delta T_obs(M^T) = 1/2 ln(55/58))	110	SpikingTimeAsymmetry.prop_2b_nondecomposition	PROVED	
+Proposition 2(b): empirical Delta T and I_self are regularized predictive scores	110		NOT COUNTED	Description of the empirical estimators.
+Proposition 3(a): thermodynamic uncertainty relation	118		not formalized	Cited theoretical motivation (Barato and Seifert 2015; Gingrich et al. 2016; Dechant 2018), not used by any result here; stochastic calculus for diffusions and jump processes is not formalized here.
+Proposition 3(b): f_m(alpha) strictly increases in alpha for 0 < m < K	119	SpikingTimeAsymmetry.prop_3b_fFrac_strictMono	PROVED	For every real alpha.
+Proposition 3(b): D_eff(alpha) strictly decreases for alpha > 0	119	SpikingTimeAsymmetry.prop_3b_dEff_strictAntiOn	PROVED	On alpha >= 0, K >= 2.
+Proposition 3(b): D_eff'(0) = 0	119	SpikingTimeAsymmetry.prop_3b_dEff_deriv_zero	PROVED	
+Proposition 3(b): for K = 1, D_eff = 1	119	SpikingTimeAsymmetry.prop_3b_dEff_one	PROVED	
+Proposition 3(b): no universal dissipation law follows from alpha (Phi_OU = ||B||_F^2 / gamma)	119	SpikingTimeAsymmetry.prop_3b_no_universal_law	PROVED	Also checks that the drift satisfies the Lyapunov equation with rotational matrix Q.
+Proposition 3(c): second-order reversal symmetry holds iff Im S(omega) = 0 for all omega	120		not formalized	Fourier analysis of matrix-valued covariance functions is not formalized here.
+Proposition 3(c): Q = -(1/pi) int_0^inf omega Im S(omega) d omega for stable stationary OU processes	120		not formalized	Same reason.
+Proposition 3(c): numerical check (0.13%) and the empirical band index I_B	120		NOT COUNTED	Numerical output and the definition of an empirical statistic.

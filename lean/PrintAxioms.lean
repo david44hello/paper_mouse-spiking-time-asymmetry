@@ -1,0 +1,81 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import SpikingTimeAsymmetry
+
+@[expose] public section
+
+#check @SpikingTimeAsymmetry.setup_lambdaP_posDef
+#print axioms SpikingTimeAsymmetry.setup_lambdaP_posDef
+#check @SpikingTimeAsymmetry.setup_finite_lag_example
+#print axioms SpikingTimeAsymmetry.setup_finite_lag_example
+#check @SpikingTimeAsymmetry.setup_mixture_counterexample
+#print axioms SpikingTimeAsymmetry.setup_mixture_counterexample
+#check @SpikingTimeAsymmetry.prop_1a_det
+#print axioms SpikingTimeAsymmetry.prop_1a_det
+#check @SpikingTimeAsymmetry.prop_1a_trace_form
+#print axioms SpikingTimeAsymmetry.prop_1a_trace_form
+#check @SpikingTimeAsymmetry.prop_1a_gaussKL
+#print axioms SpikingTimeAsymmetry.prop_1a_gaussKL
+#check @SpikingTimeAsymmetry.prop_1a_nonneg
+#print axioms SpikingTimeAsymmetry.prop_1a_nonneg
+#check @SpikingTimeAsymmetry.prop_1a_eq_zero_iff
+#print axioms SpikingTimeAsymmetry.prop_1a_eq_zero_iff
+#check @SpikingTimeAsymmetry.prop_1a_gaussian_klDiv
+#print axioms SpikingTimeAsymmetry.prop_1a_gaussian_klDiv
+#check @SpikingTimeAsymmetry.prop_1a_klDiv
+#print axioms SpikingTimeAsymmetry.prop_1a_klDiv
+#check @SpikingTimeAsymmetry.prop_1b_drift
+#print axioms SpikingTimeAsymmetry.prop_1b_drift
+#check @SpikingTimeAsymmetry.prop_1b_frobenius
+#print axioms SpikingTimeAsymmetry.prop_1b_frobenius
+#check @SpikingTimeAsymmetry.prop_1b_limit_rotScore
+#print axioms SpikingTimeAsymmetry.prop_1b_limit_rotScore
+#check @SpikingTimeAsymmetry.prop_1b_limit_pairAsym
+#print axioms SpikingTimeAsymmetry.prop_1b_limit_pairAsym
+#check @SpikingTimeAsymmetry.prop_1c_parity
+#print axioms SpikingTimeAsymmetry.prop_1c_parity
+#check @SpikingTimeAsymmetry.prop_1c_expectation
+#print axioms SpikingTimeAsymmetry.prop_1c_expectation
+#check @SpikingTimeAsymmetry.prop_1c_counterexample_i
+#print axioms SpikingTimeAsymmetry.prop_1c_counterexample_i
+#check @SpikingTimeAsymmetry.prop_1c_counterexample_ii
+#print axioms SpikingTimeAsymmetry.prop_1c_counterexample_ii
+#check @SpikingTimeAsymmetry.prop_1d_sufficient
+#print axioms SpikingTimeAsymmetry.prop_1d_sufficient
+#check @SpikingTimeAsymmetry.prop_1d_bits
+#print axioms SpikingTimeAsymmetry.prop_1d_bits
+#check @SpikingTimeAsymmetry.prop_1d_pointwise_counterexample
+#print axioms SpikingTimeAsymmetry.prop_1d_pointwise_counterexample
+#check @SpikingTimeAsymmetry.prop_1d_product_cov
+#print axioms SpikingTimeAsymmetry.prop_1d_product_cov
+#check @SpikingTimeAsymmetry.prop_1d_pointwise_preserved
+#print axioms SpikingTimeAsymmetry.prop_1d_pointwise_preserved
+#check @SpikingTimeAsymmetry.prop_2a_sufficient
+#print axioms SpikingTimeAsymmetry.prop_2a_sufficient
+#check @SpikingTimeAsymmetry.prop_2a_additive
+#print axioms SpikingTimeAsymmetry.prop_2a_additive
+#check @SpikingTimeAsymmetry.prop_2b_qXY_zero
+#print axioms SpikingTimeAsymmetry.prop_2b_qXY_zero
+#check @SpikingTimeAsymmetry.prop_2b_deltaT_antisymm
+#print axioms SpikingTimeAsymmetry.prop_2b_deltaT_antisymm
+#check @SpikingTimeAsymmetry.prop_2b_reversible_var
+#print axioms SpikingTimeAsymmetry.prop_2b_reversible_var
+#check @SpikingTimeAsymmetry.prop_2b_gammaRev
+#print axioms SpikingTimeAsymmetry.prop_2b_gammaRev
+#check @SpikingTimeAsymmetry.prop_2b_gammaRev_blocks
+#print axioms SpikingTimeAsymmetry.prop_2b_gammaRev_blocks
+#check @SpikingTimeAsymmetry.prop_2b_isSelf_example
+#print axioms SpikingTimeAsymmetry.prop_2b_isSelf_example
+#check @SpikingTimeAsymmetry.prop_2b_nondecomposition
+#print axioms SpikingTimeAsymmetry.prop_2b_nondecomposition
+#check @SpikingTimeAsymmetry.prop_3b_fFrac_strictMono
+#print axioms SpikingTimeAsymmetry.prop_3b_fFrac_strictMono
+#check @SpikingTimeAsymmetry.prop_3b_dEff_strictAntiOn
+#print axioms SpikingTimeAsymmetry.prop_3b_dEff_strictAntiOn
+#check @SpikingTimeAsymmetry.prop_3b_dEff_deriv_zero
+#print axioms SpikingTimeAsymmetry.prop_3b_dEff_deriv_zero
+#check @SpikingTimeAsymmetry.prop_3b_dEff_one
+#print axioms SpikingTimeAsymmetry.prop_3b_dEff_one
+#check @SpikingTimeAsymmetry.prop_3b_no_universal_law
+#print axioms SpikingTimeAsymmetry.prop_3b_no_universal_law
