@@ -3,7 +3,7 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
 
-for file in lean-toolchain lakefile.toml lake-manifest.json SpikingTimeAsymmetry.lean CLAIM_MAP.tsv; do
+for file in lean-toolchain lakefile.toml lake-manifest.json SpikingTimeAsymmetry.lean Challenge.lean comparator.json CLAIM_MAP.tsv; do
     if [[ ! -s "$file" ]]; then
         echo "Missing or empty release input: $file" >&2
         exit 1
@@ -25,6 +25,6 @@ if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
     fi
     lake exe cache get
 fi
-lake --no-cache build
+lake --no-cache build SpikingTimeAsymmetry Challenge
 python3 -B scripts/audit.py
 echo 'PASS Build, source scan and mapped declaration audit.'

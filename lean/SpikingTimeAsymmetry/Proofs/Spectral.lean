@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SpikingTimeAsymmetry.Defs.Basic
+public import SpikingTimeAsymmetry.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
@@ -191,6 +192,25 @@ theorem prop_3b_dEff_deriv_zero_proof (K : ℕ) : HasDerivAt (dEff K) 0 0 := by
     rw [h]
     exact hasDerivAt_const _ _
   | succ k => simpa using dEff_deriv (Nat.succ_pos k) 0
+
+theorem prop_3b_log_derivatives_proof (K m : ℕ) (hm : 0 < m) (hmK : m < K) (α : ℝ) :
+    let meanLogRank : ℕ → ℝ → ℝ := fun N β =>
+      (∑ k ∈ Finset.Icc 1 N, (k : ℝ) ^ (-β) * Real.log k) / ∑ k ∈ Finset.Icc 1 N, (k : ℝ) ^ (-β)
+    HasDerivAt (fun a => Real.log (fFrac K m a)) (meanLogRank K α - meanLogRank m α) α ∧
+      0 < meanLogRank K α - meanLogRank m α ∧
+      HasDerivAt (fun a => Real.log (dEff K a))
+        (2 * (meanLogRank K (2 * α) - meanLogRank K α)) α ∧
+      (0 < α → 2 * (meanLogRank K (2 * α) - meanLogRank K α) < 0) := by
+  have hK : 1 ≤ K := by omega
+  have hf := fFrac_pos hm hK α
+  have hd := dEff_pos hK α
+  refine ⟨?_, sub_pos.mpr (meanLog_lt hm hmK α), ?_, fun hα => ?_⟩
+  · have h := (fFrac_deriv hm hK α).log hf.ne'
+    rwa [mul_div_cancel_left₀ _ hf.ne'] at h
+  · have h := (dEff_deriv hK α).log hd.ne'
+    rwa [mul_div_cancel_left₀ _ hd.ne', ← two_mul] at h
+  · exact mul_neg_of_pos_of_neg zero_lt_two
+      (sub_neg.mpr (meanLog_anti (by omega) (by linarith : α < 2 * α)))
 
 theorem prop_3b_dEff_one_proof (α : ℝ) : dEff 1 α = 1 := by
   simp [dEff, Icc_self]

@@ -43,7 +43,7 @@ def scan_sources():
                 continue
             path = Path(folder) / filename
             rel = path.relative_to(ROOT).as_posix()
-            pattern = FORBIDDEN_CHALLENGE if rel == "RegistryChallenge.lean" else FORBIDDEN
+            pattern = FORBIDDEN_CHALLENGE if rel == "Challenge.lean" else FORBIDDEN
             source = path.read_text(encoding="utf-8")
             for match in pattern.finditer(source):
                 line = source.count("\n", 0, match.start()) + 1
@@ -86,8 +86,6 @@ def library_modules():
     if not sources or not (ROOT / "SpikingTimeAsymmetry.lean").is_file():
         raise ValueError("Missing SpikingTimeAsymmetry library sources")
     modules = ["SpikingTimeAsymmetry"]
-    if (ROOT / "RegistrySolution.lean").is_file():
-        modules.append("RegistrySolution")
     base = ROOT / "SpikingTimeAsymmetry"
     for path in sorted(base.rglob("*.lean")):
         module = ".".join(path.relative_to(ROOT).with_suffix("").parts)

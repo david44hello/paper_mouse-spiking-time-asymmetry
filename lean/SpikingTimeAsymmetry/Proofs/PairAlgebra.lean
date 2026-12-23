@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SpikingTimeAsymmetry.Defs.Basic
+public import SpikingTimeAsymmetry.Defs
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
 import SpikingTimeAsymmetry.Proofs.GaussianKL
@@ -139,5 +139,20 @@ theorem prop_1c_counterexample_ii_proof {V : Type*} [AddCommGroup V] [Module ℝ
   · rw [cvLLR, mOdd, Matrix.sub_mul, nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).mp h.isUnit),
       pairAsym]
     ring
+
+/-- Counterexample (ii) for fits that do not change when all residuals change sign. -/
+theorem prop_1c_counterexample_ii_fit_proof {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (fit : V → Matrix (n ⊕ n) (n ⊕ n) ℝ) (heven : ∀ r, fit (-r) = fit r) (x1 x2 : V)
+    (S0 St : Matrix n n ℝ) (hfit : fit (x1 - (1 / 2 : ℝ) • (x1 + x2)) = gammaF S0 St)
+    (h : (gammaF S0 St).PosDef) :
+    cvLLR (fit (x1 - (1 / 2 : ℝ) • (x1 + x2))) (fit (x2 - (1 / 2 : ℝ) • (x1 + x2))) =
+      pairAsym S0 St ∧ (0 < pairAsym S0 St ↔ antiPart St ≠ 0) := by
+  obtain ⟨hneg, hcollapse, hnonneg⟩ := prop_1c_counterexample_ii_proof x1 x2 S0 St h
+  have hfit2 : fit (x2 - (1 / 2 : ℝ) • (x1 + x2)) = gammaF S0 St := by
+    rw [← heven, ← hneg, hfit]
+  rw [hfit, hfit2]
+  refine ⟨hcollapse, fun hpos hzero => ?_, fun hne => lt_of_le_of_ne hnonneg fun hzero => hne ?_⟩
+  · exact hpos.ne' ((prop_1a_eq_zero_iff_proof S0 St h).mpr hzero)
+  · exact (prop_1a_eq_zero_iff_proof S0 St h).mp hzero.symm
 
 end SpikingTimeAsymmetry

@@ -2,7 +2,9 @@
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_mouse-spiking-time-asymmetry).
 
-This folder proves in Lean 4, with Lean's mathematical library, selected mathematical results of Section 2 of the paper (Propositions 1, 2 and 3(b), the counterexamples that bound their scope, and the finite-lag and mixture counterexamples of the setup). Every theorem is proved outright: it uses only Lean's three standard axioms, and its hypotheses are exactly those in its statement. Proposition 3(a), which the paper cites as motivation, and Proposition 3(c) are not formalized, nor are the empirical results.
+This folder proves in Lean 4, with Lean's mathematical library, the mathematical results of Section 2 of the paper: Propositions 1, 2, 3(b) and 3(c), the counterexamples that bound their scope, and the finite-lag and mixture counterexamples of the setup. Every theorem is proved outright: it uses only Lean's three standard axioms, and its hypotheses are exactly those in its statement. Proposition 3(a), a known theorem that the paper cites as motivation and does not use, is not formalized, nor are the empirical results.
+
+The one file with open proofs is `Challenge.lean`. It repeats the definitions and states the theorems for an independent check with `lake comparator`.
 
 What is proved, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO_READ.md).
 
@@ -15,8 +17,15 @@ What is proved, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO
 
    It fetches the compiled Mathlib library, builds every proof, checks the hashes of the frozen statement files, and compares the axioms that Lean reports for each theorem with [AUDIT.md](AUDIT.md). It ends with these lines:
 
-       Audited 37 distinct declarations across 38 mapped rows (11 unmapped).
+       Audited 56 distinct declarations across 57 mapped rows (8 unmapped).
        PASS Published AUDIT.md matches the permitted axiom reports.
        PASS Build, source scan and mapped declaration audit.
+
+3. To compare the statements with the library, run in the same folder
+
+       export PATH="$(lean --print-prefix)/bin:$PATH"
+       lake comparator --config comparator.json
+
+   It checks that the library proves exactly the statements of `Challenge.lean`, with the three standard axioms only. It ends with `Your solution is okay!`.
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).

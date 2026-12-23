@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SpikingTimeAsymmetry.Defs.Basic
+public import SpikingTimeAsymmetry.Defs
 public import SpikingTimeAsymmetry.Proofs.GaussianKL
 public import SpikingTimeAsymmetry.Proofs.PairAlgebra
 import Mathlib.Probability.Distributions.Gaussian.Fernique
@@ -222,6 +222,95 @@ theorem setup_mixture_counterexample_proof (S0 St : Matrix n n ℝ) (h : (gammaF
     | inr hne =>
       have hs : ρ ⟂ₘ (multivariateGaussian 0 (gammaB (gammaF S0 St))).map f :=
         (mix_zero_singular (mix_posB h) hc).smul _
+      unfold mix
+      rw [mix_kl_scaled (hac.map hf.measurable) hs hε0, mix_kl_map hac hf, hkl,
+        ENNReal.ofReal_mul hε0.le]
+
+/-- Reindexing the coordinates of a centered Gaussian vector reindexes its covariance. -/
+private lemma mix_gaussian_reindexed {ι : Type*} [Fintype ι] [DecidableEq ι] {S : Matrix ι ι ℝ}
+    (hS : S.PosDef) (e : ι ≃ ι) :
+    (multivariateGaussian 0 S).map (fun x : EuclideanSpace ℝ ι => WithLp.toLp 2 fun i => x (e i)) =
+      multivariateGaussian 0 (S.submatrix e e) := by
+  have hm : Measurable (fun x : EuclideanSpace ℝ ι =>
+      (WithLp.toLp 2 fun i => x (e i) : EuclideanSpace ℝ ι)) := by fun_prop
+  have hS' : (S.submatrix e e).PosDef := hS.submatrix e.injective
+  apply Measure.ext_of_charFun
+  funext t
+  have hinner : ∀ x : EuclideanSpace ℝ ι,
+      ⟪(WithLp.toLp 2 fun i => x (e i) : EuclideanSpace ℝ ι), t⟫ =
+        ⟪x, (WithLp.toLp 2 fun i => t (e.symm i) : EuclideanSpace ℝ ι)⟫ := fun x => by
+    rw [PiLp.inner_apply, PiLp.inner_apply]
+    exact Fintype.sum_equiv e _ _ fun i => by simp
+  have hcf : charFun ((multivariateGaussian 0 S).map fun x : EuclideanSpace ℝ ι =>
+      (WithLp.toLp 2 fun i => x (e i) : EuclideanSpace ℝ ι)) t =
+      charFun (multivariateGaussian 0 S) (WithLp.toLp 2 fun i => t (e.symm i)) := by
+    rw [charFun_apply, charFun_apply, integral_map hm.aemeasurable
+      (Measurable.aestronglyMeasurable (by fun_prop))]
+    simp only [hinner]
+  have hquad : (fun i => t (e.symm i)) ⬝ᵥ (S *ᵥ fun i => t (e.symm i)) =
+      t.ofLp ⬝ᵥ (S.submatrix e e *ᵥ t.ofLp) := by
+    simp only [dotProduct, mulVec, submatrix_apply]
+    refine (Fintype.sum_equiv e _ _ fun i => ?_).symm
+    rw [Equiv.symm_apply_apply]
+    congr 1
+    exact Fintype.sum_equiv e _ _ fun j => by rw [Equiv.symm_apply_apply]
+  rw [hcf, charFun_multivariateGaussian hS.posSemidef, charFun_multivariateGaussian hS'.posSemidef]
+  simp only [inner_zero_right, hquad]
+
+/-- The mixture example for trajectories of `T` time bins. -/
+theorem setup_mixture_trajectory_proof {T : ℕ} {n : Type*} [Fintype n] [DecidableEq n]
+    (S : Matrix (Fin T × n) (Fin T × n) ℝ) (hS : S.PosDef) (ε : ℝ) (hε0 : 0 < ε) (hε1 : ε < 1) :
+    let mix : Matrix (Fin T × n) (Fin T × n) ℝ → Measure (EuclideanSpace ℝ (Fin T × n)) := fun G =>
+      ENNReal.ofReal ε • (multivariateGaussian 0 G).map (fun x => (Real.sqrt ε)⁻¹ • x) +
+        ENNReal.ofReal (1 - ε) • Measure.dirac 0
+    let rev : EuclideanSpace ℝ (Fin T × n) → EuclideanSpace ℝ (Fin T × n) :=
+      fun x => WithLp.toLp 2 (fun i => x (Fin.rev i.1, i.2))
+    let Srev : Matrix (Fin T × n) (Fin T × n) ℝ :=
+      Matrix.of fun i j => S (Fin.rev i.1, i.2) (Fin.rev j.1, j.2)
+    (∀ i j, ∫ x, x i * x j ∂(mix S) = S i j) ∧ (mix S).map rev = mix Srev ∧
+      klDiv (mix S) (mix Srev) = ENNReal.ofReal (ε * gaussKL S Srev) ∧
+      klDiv (multivariateGaussian 0 S) (multivariateGaussian 0 Srev) =
+        ENNReal.ofReal (gaussKL S Srev) := by
+  intro mix rev Srev
+  let e : Fin T × n ≃ Fin T × n := Equiv.prodCongr Fin.revPerm (Equiv.refl n)
+  have hSrev : Srev = S.submatrix e e := rfl
+  have hS' : Srev.PosDef := by rw [hSrev]; exact hS.submatrix e.injective
+  let f := fun x : EuclideanSpace ℝ (Fin T × n) => (Real.sqrt ε)⁻¹ • x
+  have hc : (Real.sqrt ε)⁻¹ ≠ 0 := inv_ne_zero (Real.sqrt_pos.mpr hε0).ne'
+  have hf : MeasurableEmbedding f := (Homeomorph.smulOfNeZero _ hc).measurableEmbedding
+  have hr : Measurable rev := by unfold rev; fun_prop
+  have hflip : (multivariateGaussian 0 S).map rev = multivariateGaussian 0 Srev :=
+    mix_gaussian_reindexed hS e
+  have hkl : klDiv (multivariateGaussian 0 S) (multivariateGaussian 0 Srev) =
+      ENNReal.ofReal (gaussKL S Srev) := gaussianKL_closedForm S Srev hS hS'
+  refine ⟨mix_second hS ε hε0, ?_, ?_, hkl⟩
+  · have hz : rev 0 = 0 := rfl
+    have hcomm : rev ∘ f = f ∘ rev := rfl
+    unfold mix
+    rw [Measure.map_add _ _ hr, Measure.map_smul _ hr.aemeasurable,
+      Measure.map_smul _ hr.aemeasurable, Measure.map_dirac, hz,
+      Measure.map_map hr hf.measurable, hcomm, ← Measure.map_map hf.measurable hr, hflip]
+  · have hac := (klDiv_ne_top_iff.mp (hkl ▸ ENNReal.ofReal_ne_top :
+      klDiv (multivariateGaussian 0 S) (multivariateGaussian 0 Srev) ≠ ∞)).1
+    let ρ : Measure (EuclideanSpace ℝ (Fin T × n)) := ENNReal.ofReal (1 - ε) • Measure.dirac 0
+    have hρ : IsFiniteMeasure ρ := by
+      unfold ρ
+      rw [ENNReal.ofReal_eq_coe_nnreal (sub_nonneg.mpr hε1.le), Measure.coe_nnreal_smul]
+      infer_instance
+    have hm (G : Matrix (Fin T × n) (Fin T × n) ℝ) : IsFiniteMeasure (mix G) := by
+      change IsFiniteMeasure (ENNReal.ofReal ε • (multivariateGaussian 0 G).map f + ρ)
+      rw [ENNReal.ofReal_eq_coe_nnreal hε0.le, Measure.coe_nnreal_smul]
+      infer_instance
+    cases isEmpty_or_nonempty (Fin T × n) with
+    | inl hempty =>
+      have heq : Srev = S := by
+        ext i j
+        exact isEmptyElim i
+      have hzero : ENNReal.ofReal (gaussKL S S) = 0 := by
+        rw [← gaussianKL_closedForm S S hS hS, klDiv_self]
+      rw [heq, klDiv_self, ENNReal.ofReal_mul hε0.le, hzero, mul_zero]
+    | inr hne =>
+      have hs : ρ ⟂ₘ (multivariateGaussian 0 Srev).map f := (mix_zero_singular hS' hc).smul _
       unfold mix
       rw [mix_kl_scaled (hac.map hf.measurable) hs hε0, mix_kl_map hac hf, hkl,
         ENNReal.ofReal_mul hε0.le]
