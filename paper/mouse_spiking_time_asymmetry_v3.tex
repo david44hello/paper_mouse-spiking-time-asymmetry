@@ -13,6 +13,10 @@
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
 \usepackage[numbers,sort&compress]{natbib}
+\usepackage{eso-pic,enumitem,xurl}
+\setlist[enumerate]{font=\upshape}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false,pdfcreator={},pdfproducer={}]{hyperref}
 \emergencystretch=1.5em
 \raggedbottom
@@ -47,20 +51,24 @@
 
 \vspace*{-0.45in}
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.4\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 18, 2026.\footnotemark[1]\quad This version: December 18, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25377076}{December 18, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/EKXXU.NUQZS}{mathpreprints.org/EKXXU.NUQZS}
 \end{center}
-\footnotetext[1]{\raggedright Public chronology (all times UTC).\\
-2026-12-18, 10:05 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25377076}{doi:10.5281/zenodo.25377076} (latest version at \href{https://doi.org/10.5281/zenodo.25377075}{doi:10.5281/zenodo.25377075}); GitHub (tag v1): \url{https://github.com/david44hello/paper_mouse-spiking-time-asymmetry}\\
-2026-12-18, 11:30 UTC --- v2 (Zenodo / DataCite DOI \& Lean 4 formalization): Registered \href{https://doi.org/10.5281/zenodo.25380034}{doi:10.5281/zenodo.25380034} (added verified Lean 4 formalization, GitHub tag v2): \url{https://github.com/david44hello/paper_mouse-spiking-time-asymmetry/tree/v2/lean}}
-\footnotetext[2]{\raggedright Selected mathematical results of this paper are formalized in Lean 4 with zero custom axioms, checked with lake comparator using nanoda 0.4.32; Lean source: \url{https://github.com/david44hello/paper_mouse-spiking-time-asymmetry/tree/v2/lean} (Details: Selected results from Propositions 1, 2 and 3(b) and the Section 2 setup, including the Gaussian Kullback--Leibler closed form, both Ornstein--Uhlenbeck small-lag limits, the exact expected split-half value 1/5, and the finite-lag and pair-law mixture counterexamples. Proposition 3(a), Proposition 3(c) and the empirical results are not formalized.)}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/EKXXU.NUQZS}{mathpreprints.org/EKXXU.NUQZS} and \href{https://github.com/david44hello/paper_mouse-spiking-time-asymmetry/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-18, 10:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25377076}{doi:10.5281/zenodo.25377076} (latest \href{https://doi.org/10.5281/zenodo.25377075}{25377075}) \textperiodcentered{} \href{https://github.com/david44hello/paper_mouse-spiking-time-asymmetry/tree/v1}{GitHub v1}
+\item \textbf{2026-12-18, 11:30 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25380034}{doi:10.5281/zenodo.25380034} \textperiodcentered{} \href{https://github.com/david44hello/paper_mouse-spiking-time-asymmetry/tree/v2}{GitHub v2}
+\item \textbf{2026-12-24, 03:26 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25454529}{doi:10.5281/zenodo.25454529} \textperiodcentered{} \href{https://github.com/david44hello/paper_mouse-spiking-time-asymmetry/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_mouse-spiking-time-asymmetry/tree/main/lean}}
 \setcounter{footnote}{2}
 \vspace{0.15\baselineskip}
 
 \begin{list}{}{\leftmargin=0em\rightmargin=0em\topsep=0pt\parsep=0pt}\item\relax\footnotesize
-\noindent\textsc{Abstract.} We map empirical finite-lag Gaussian pair time-reversal asymmetry ($\Delta\Atau$, $\tau=20$\,ms), inter-regional asymmetry ($\Delta\mathcal{A}_{\mathrm{inter}}$, $Q_{XY}$), and regularized one-step predictive asymmetry ($\Delta\mathcal{T}_{X\to Y}$) across two mouse Neuropixels atlases totaling 1,406 populations (891 International Brain Laboratory [IBL], 10 CCFv3 divisions, 132 mice, 12 labs; 515 Allen Visual Coding, 4 divisions, 58 mice) and 2,567 simultaneous region pairs (654 IBL strictly different-probe, 1,913 Allen distinct dominant-probe), using exploratory cluster-aware inference without prior registration or familywise error control. First, during active IBL movement, unadjusted comparisons rank isocortex 10th of 10 divisions (paired non-isocortex $2.04\times$, $p=0.0166$; strict subcortex $2.01\times$, $p=0.0138$), whereas $\log_{10}$ firing-rate adjustment collapses strict subcortex ($1.04\times$, $p=0.839$) while keeping allocortical hippocampal formation (\texttt{HPF}, $2.44\times$, $p=7.05\times 10^{-6}$; persistent across strict QC, rank OLS, nested lab+mouse model, and $6/6$ $(N,K)$ point estimates with $p\le 0.017$ in $5/6$) and olfactory areas (\texttt{OLF}, $3.31\times$, $(N,K)$-sensitive) elevated and cerebellum lowered ($0.39\times$). In a 50-population IBL control (20 paired mice), coupled time-reversible VAR(1) calibration ($\rho=0.9992$ vs.\ shuffle excess), train-half-fitted split-half \texttt{cv-LLR} ($50/50$ populations, $20/20$ mice $>0$, $p=1.91\times 10^{-6}$), and simultaneous gain/latency residualization (\texttt{glres}), reversible calibration, and per-epoch firing-rate control preserve the compartment-by-state interaction ($t(19)=+3.01$, $p_{\mathrm{wild}}=0.0106$); however, simulation shows these stationary and first-order controls do not exclude shared trial-gain variability across neurons with staggered latencies, so event-locked elevations measure empirical finite-lag covariance asymmetry rather than proving recurrent nonequilibrium dynamics. Second, in Allen spontaneous gray-screen epochs on exact 40-bin contiguous chunks (483 populations, 54 mice; lacking trial locking, though running transitions and arousal-coupled gain fluctuations remain potential nonstationary sources), visual isocortex drops during running on odd/even \texttt{cv\_matched} ($\Delta=-0.00261$, $p=4.22\times 10^{-4}$; secondary fitted-VAR(1) \texttt{rev\_ex} $p=0.0044$ with a stability-cap drift caveat; earlier 2-s shuffle \texttt{kl\_ex} $p=0.828$), while \texttt{HPF} surges ($\Delta=+0.0640$, $p=3.35\times 10^{-8}$) and thalamus+midbrain (\texttt{TH}+\texttt{MB}) diverges positively after per-epoch firing-rate adjustment ($t(53)=+3.97$, $p_{\mathrm{wild}}=0.0003$); under $4\text{--}12$\,Hz bandstop filtering, \texttt{HPF}$>$isocortex persists during running ($p=3.75\times 10^{-4}$; FR-adjusted $t(53)=+3.27$, $p_{\mathrm{wild}}=0.0029$), whereas adding collinear pre-filter theta power ($\rho=+0.754$, $p_t=0.463$), standalone running shifts in visual isocortex ($p=0.320$), \texttt{HPF} ($p=0.228$), and \texttt{TH}+\texttt{MB} ($p=0.143$; Wilcoxon, while pooled \texttt{Non-Iso} still rises, $p=0.0112$), and locomotion-by-division interactions ($p_t=0.13\text{--}0.47$) are undetected. Third, across 654 deterministically seeded IBL pairs (83 mice), $\Delta\mathcal{A}_{\mathrm{inter}}$ surges $2.81\times$ during action ($p=7.33\times 10^{-12}$; 40-mouse, 188-pair exact $0.50$\,s \texttt{glres}+coupled-reversible VAR(1)+epoch-FR $t(39)=+6.53$, $p_{\mathrm{wild}}=10^{-4}$, with \texttt{glres} pair median near reversible baseline at quiescent inter-trial interval, $Z=+0.07$), whereas across 542 cross-division pairs an apparent caudal-to-rostral $\Delta\mathcal{T}$ gradient ($\rho=+0.580$) is closely reproduced by a matched time-reversible Gaussian control ($Q_\tau\equiv 0$, $\rho=+0.582$, pair-by-pair $\rho=+0.922$); the non-identified difference $\Delta\mathcal{T}_{\mathrm{obs}}-\Delta\mathcal{T}_{\mathrm{rev}}$ is weak on all 542 pairs ($\rho=+0.211$, FR-adjusted OLS $p=0.011$) and inconclusive on 462 ontology-non-nested pairs (OLS $p=0.250$; $8/10$ dyadic seeds crossing zero), and IBL pairs with Harris (2019) hierarchy scores ($n=76$) show no reliable alignment (OLS $p\ge 0.348$), providing no standalone evidence for a directed nonequilibrium hierarchy. Selected results of this paper are formalized in Lean.\footnotemark[2]
+\noindent\textsc{Abstract.} We map empirical finite-lag Gaussian pair time-reversal asymmetry ($\Delta\Atau$, $\tau=20$\,ms), inter-regional asymmetry ($\Delta\mathcal{A}_{\mathrm{inter}}$, $Q_{XY}$), and regularized one-step predictive asymmetry ($\Delta\mathcal{T}_{X\to Y}$) across two mouse Neuropixels atlases totaling 1,406 populations (891 International Brain Laboratory [IBL], 10 CCFv3 divisions, 132 mice, 12 labs; 515 Allen Visual Coding, 4 divisions, 58 mice) and 2,567 simultaneous region pairs (654 IBL strictly different-probe, 1,913 Allen distinct dominant-probe), using exploratory cluster-aware inference without prior registration or familywise error control. First, during active IBL movement, unadjusted comparisons rank isocortex 10th of 10 divisions (paired non-isocortex $2.04\times$, $p=0.0166$; strict subcortex $2.01\times$, $p=0.0138$), whereas $\log_{10}$ firing-rate adjustment collapses strict subcortex ($1.04\times$, $p=0.839$) while keeping allocortical hippocampal formation (\texttt{HPF}, $2.44\times$, $p=7.05\times 10^{-6}$; persistent across strict QC, rank OLS, nested lab+mouse model, and $6/6$ $(N,K)$ point estimates with $p\le 0.017$ in $5/6$) and olfactory areas (\texttt{OLF}, $3.31\times$, $(N,K)$-sensitive) elevated and cerebellum lowered ($0.39\times$). In a 50-population IBL control (20 paired mice), coupled time-reversible VAR(1) calibration ($\rho=0.9992$ vs.\ shuffle excess), train-half-fitted split-half \texttt{cv-LLR} ($50/50$ populations, $20/20$ mice $>0$, $p=1.91\times 10^{-6}$), and simultaneous gain/latency residualization (\texttt{glres}), reversible calibration, and per-epoch firing-rate control preserve the compartment-by-state interaction ($t(19)=+3.01$, $p_{\mathrm{wild}}=0.0106$); however, simulation shows these stationary and first-order controls do not exclude shared trial-gain variability across neurons with staggered latencies, so event-locked elevations measure empirical finite-lag covariance asymmetry rather than proving recurrent nonequilibrium dynamics. Second, in Allen spontaneous gray-screen epochs on exact 40-bin contiguous chunks (483 populations, 54 mice; lacking trial locking, though running transitions and arousal-coupled gain fluctuations remain potential nonstationary sources), visual isocortex drops during running on odd/even \texttt{cv\_matched} ($\Delta=-0.00261$, $p=4.22\times 10^{-4}$; secondary fitted-VAR(1) \texttt{rev\_ex} $p=0.0044$ with a stability-cap drift caveat; earlier 2-s shuffle \texttt{kl\_ex} $p=0.828$), while \texttt{HPF} surges ($\Delta=+0.0640$, $p=3.35\times 10^{-8}$) and thalamus+midbrain (\texttt{TH}+\texttt{MB}) diverges positively after per-epoch firing-rate adjustment ($t(53)=+3.97$, $p_{\mathrm{wild}}=0.0003$); under $4\text{--}12$\,Hz bandstop filtering, \texttt{HPF}$>$isocortex persists during running ($p=3.75\times 10^{-4}$; FR-adjusted $t(53)=+3.27$, $p_{\mathrm{wild}}=0.0029$), whereas adding collinear pre-filter theta power ($\rho=+0.754$, $p_t=0.463$), standalone running shifts in visual isocortex ($p=0.320$), \texttt{HPF} ($p=0.228$), and \texttt{TH}+\texttt{MB} ($p=0.143$; Wilcoxon, while pooled \texttt{Non-Iso} still rises, $p=0.0112$), and locomotion-by-division interactions ($p_t=0.13\text{--}0.47$) are undetected. Third, across 654 deterministically seeded IBL pairs (83 mice), $\Delta\mathcal{A}_{\mathrm{inter}}$ surges $2.81\times$ during action ($p=7.33\times 10^{-12}$; 40-mouse, 188-pair exact $0.50$\,s \texttt{glres}+coupled-reversible VAR(1)+epoch-FR $t(39)=+6.53$, $p_{\mathrm{wild}}=10^{-4}$, with \texttt{glres} pair median near reversible baseline at quiescent inter-trial interval, $Z=+0.07$), whereas across 542 cross-division pairs an apparent caudal-to-rostral $\Delta\mathcal{T}$ gradient ($\rho=+0.580$) is closely reproduced by a matched time-reversible Gaussian control ($Q_\tau\equiv 0$, $\rho=+0.582$, pair-by-pair $\rho=+0.922$); the non-identified difference $\Delta\mathcal{T}_{\mathrm{obs}}-\Delta\mathcal{T}_{\mathrm{rev}}$ is weak on all 542 pairs ($\rho=+0.211$, FR-adjusted OLS $p=0.011$) and inconclusive on 462 ontology-non-nested pairs (OLS $p=0.250$; $8/10$ dyadic seeds crossing zero), and IBL pairs with Harris (2019) hierarchy scores ($n=76$) show no reliable alignment (OLS $p\ge 0.348$), providing no standalone evidence for a directed nonequilibrium hierarchy.\footnotemark[2]
 \end{list}
 \vspace{0.6\baselineskip}
 
@@ -121,7 +129,7 @@ is strictly antisymmetric ($\Delta\mathcal{T}_{Y\to X} = -\Delta\mathcal{T}_{X\t
 \begin{enumerate}
 \item[(a)] \emph{Thermodynamic Uncertainty Relation (theoretical motivation):} For a stationary overdamped Langevin diffusion (or continuous-time Markov jump process) and any admissible time-antisymmetric cumulative current $J_T = \int_0^T \mathbf{d}(\mathbf{x}_t)\circ d\mathbf{x}_t$ (Stratonovich convention; or discrete antisymmetric edge current $J_T = \sum_e w_e N_e(T)$ with $w_{u\to v}=-w_{v\to u}$), $\mathbb{E}[J_T]^2/\Var(J_T) \le \frac{1}{2}T\dot{S}$~\cite{barato2015,gingrich2016,dechant2018}. Because event-aligned neural recordings are nonstationary and $\Delta\Atau$ is a finite-lag statistic rather than physical dissipation, we do not claim to test or validate the TUR.
 \item[(b)] \emph{Spectral concentration lemma:} For $\lambda_k = k^{-\alpha}$ ($k=1,\dots,K$, $K\ge 2$, $\alpha\ge 0$), $f_m(\alpha) = \sum_{k=1}^m k^{-\alpha}/\sum_{k=1}^K k^{-\alpha}$ strictly increases in $\alpha$ ($0<m<K$, since $\frac{d}{d\alpha}\ln f_m(\alpha) = \mathbb{E}_{w_1}[\ln k] - \mathbb{E}_{w_1\mid k\le m}[\ln k] > 0$ by stochastic dominance) and $D_{\mathrm{eff}}(\alpha) = (\sum_k \lambda_k)^2/\sum_k \lambda_k^2$ strictly decreases for $\alpha>0$ (by Chebyshev's sum inequality, $\frac{d}{d\alpha}\ln D_{\mathrm{eff}}(\alpha) = 2(\mathbb{E}_{w_2}[\ln k] - \mathbb{E}_{w_1}[\ln k]) < 0$, with $D_{\mathrm{eff}}'(0)=0$; for $K=1$, $D_{\mathrm{eff}}\equiv 1$). No universal dissipation law follows from $\alpha$ alone (for any antisymmetric $B=-B^\top$, $D=\gamma\Sigma_0$, $\Qdrift=\Sigma_0^{1/2}B\Sigma_0^{1/2}$ gives $\EPROU=\|B\|_F^2/\gamma$ independent of $\alpha,K$).
-\item[(c)] \emph{Second-order cross-spectral asymmetry:} For stationary $\mathbf{x}_t$ with cross-spectral density $S(\omega) = \int_{-\infty}^\infty \mathbb{E}[\mathbf{x}_t\mathbf{x}_{t-\tau}^\top]e^{-i\omega\tau}\,d\tau = S(\omega)^\dagger$, second-order reversal symmetry holds iff $\ImP S(\omega)=0\ \forall\omega$. For any stable stationary OU process (where $\int_0^\infty \omega\|\ImP S(\omega)\|_F\,d\omega < \infty$), $\Qdrift = -\frac{1}{\pi}\int_0^\infty \omega\,\ImP S(\omega)\,d\omega$ (verified to $0.13\%$ relative error). Empirically we report Hann-windowed $\mathcal{I}_B := \sum_{\omega\in B}\|\ImP S(\omega)\|_F/\sum_{\omega\in B}\|S(\omega)\|_F$ within Nyquist-valid bands without inferring autonomous limit cycles.
+\item[(c)] \emph{Second-order cross-spectral asymmetry:} For second-order stationary $\mathbf{x}_t$ with continuous, integrable autocovariance $\mathbb{E}[\mathbf{x}_t\mathbf{x}_{t-\tau}^\top]$ and cross-spectral density $S(\omega) = \int_{-\infty}^\infty \mathbb{E}[\mathbf{x}_t\mathbf{x}_{t-\tau}^\top]e^{-i\omega\tau}\,d\tau = S(\omega)^\dagger$, second-order reversal symmetry holds iff $\ImP S(\omega)=0\ \forall\omega$. For any stable stationary OU process (where $\int_0^\infty \omega\|\ImP S(\omega)\|_F\,d\omega < \infty$), $\Qdrift = -\frac{1}{\pi}\int_0^\infty \omega\,\ImP S(\omega)\,d\omega$ (verified to $0.13\%$ relative error). Empirically we report Hann-windowed $\mathcal{I}_B := \sum_{\omega\in B}\|\ImP S(\omega)\|_F/\allowbreak\sum_{\omega\in B}\|S(\omega)\|_F$ within Nyquist-valid bands without inferring autonomous limit cycles.
 \end{enumerate}
 \end{proposition}
 
@@ -353,8 +361,267 @@ An anonymized frozen companion archive (\texttt{SHA256SUMS}) accompanies this ma
 
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
-\bibliographystyle{unsrtnat}
-\bibliography{references}
+\begin{thebibliography}{33}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Seifert(2012)]{seifert2012}
+Udo Seifert.
+\newblock {Stochastic thermodynamics, fluctuation theorems and molecular
+  machines}.
+\newblock \emph{Reports on Progress in Physics}, 75:\penalty0 126001, 2012.
+\newblock \doi{10.1088/0034-4885/75/12/126001}.
+
+\bibitem[Gnesotto et~al.(2018)Gnesotto, Mura, Gladrow, and
+  Broedersz]{gnesotto2018}
+F~S Gnesotto, F~Mura, J~Gladrow, and C~P Broedersz.
+\newblock {Broken detailed balance and non-equilibrium dynamics in living
+  systems: a review}.
+\newblock \emph{Reports on Progress in Physics}, 81:\penalty0 066601, 2018.
+\newblock \doi{10.1088/1361-6633/aab3ed}.
+
+\bibitem[Lynn et~al.(2021)Lynn, Cornblath, Papadopoulos, Bertolero, and
+  Bassett]{lynn2021}
+Christopher~W. Lynn, Eli~J. Cornblath, Lia Papadopoulos, Maxwell~A. Bertolero,
+  and Danielle~S. Bassett.
+\newblock {Broken detailed balance and entropy production in the human brain}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 118, 2021.
+\newblock \doi{10.1073/pnas.2109889118}.
+
+\bibitem[Gilson et~al.(2022)Gilson, Tagliazucchi, and Cofre]{gilson2022}
+Matthieu Gilson, Enzo Tagliazucchi, and Rodrigo Cofre.
+\newblock {Entropy production of Multivariate Ornstein-Uhlenbeck processes
+  correlates with consciousness levels in the human brain}.
+\newblock \emph{arXiv preprint arXiv:2207.05197}, 2022.
+\newblock \doi{10.48550/arXiv.2207.05197}.
+
+\bibitem[Kringelbach et~al.(2023)Kringelbach, Perl, Tagliazucchi, and
+  Deco]{kringelbach2023}
+Morten~L. Kringelbach, Yonatan~Sanz Perl, Enzo Tagliazucchi, and Gustavo Deco.
+\newblock {Toward naturalistic neuroscience: Mechanisms underlying the
+  flattening of brain hierarchy in movie-watching compared to rest and task}.
+\newblock \emph{Science Advances}, 9, 2023.
+\newblock \doi{10.1126/sciadv.ade6049}.
+
+\bibitem[Deco et~al.(2023)Deco, Lynn, Perl, and Kringelbach]{deco2023}
+Gustavo Deco, Christopher Lynn, Yonatan~Sanz Perl, and Morten~L. Kringelbach.
+\newblock {Violations of the fluctuation-dissipation theorem reveal distinct
+  non-equilibrium dynamics of brain states}.
+\newblock \emph{arXiv preprint arXiv:2304.07027}, 2023.
+\newblock \doi{10.48550/arXiv.2304.07027}.
+
+\bibitem[Camassa et~al.(2024)Camassa, Torao-Angosto, Manasanch, Kringelbach,
+  Deco, and Sanchez-Vives]{camassa2024}
+Alessandra Camassa, Melody Torao-Angosto, Arnau Manasanch, Morten~L.
+  Kringelbach, Gustavo Deco, and Maria~V. Sanchez-Vives.
+\newblock {The temporal asymmetry of cortical dynamics as a signature of brain
+  states}.
+\newblock \emph{Scientific Reports}, 14, 2024.
+\newblock \doi{10.1038/s41598-024-74649-1}.
+
+\bibitem[Nartallo-Kaluarachchi et~al.(2024)Nartallo-Kaluarachchi, Asllani,
+  Deco, Kringelbach, Goriely, and Lambiotte]{nartallo2024}
+Ramón Nartallo-Kaluarachchi, Malbor Asllani, Gustavo Deco, Morten~L.
+  Kringelbach, Alain Goriely, and Renaud Lambiotte.
+\newblock {Broken detailed balance and entropy production in directed
+  networks}.
+\newblock \emph{arXiv preprint arXiv:2402.19157}, 2024.
+\newblock \doi{10.48550/arXiv.2402.19157}.
+
+\bibitem[Nartallo-Kaluarachchi et~al.(2026)Nartallo-Kaluarachchi, Kringelbach,
+  Deco, Lambiotte, and Goriely]{nartallo2025}
+Ramón Nartallo-Kaluarachchi, Morten Kringelbach, Gustavo Deco, Renaud
+  Lambiotte, and Alain Goriely.
+\newblock {Nonequilibrium physics of brain dynamics}.
+\newblock \emph{Physics Reports}, 1152:\penalty0 1--43, 2026.
+\newblock \doi{10.1016/j.physrep.2025.10.003}.
+
+\bibitem[Perl et~al.(2025)Perl, Geli, Pérez-Ordoyo, Zonca, Idesis, Vohryzek,
+  et~al.]{sanzperl2025}
+Yonatan~Sanz Perl, Sebastian Geli, Eider Pérez-Ordoyo, Lou Zonca, Sebastian
+  Idesis, Jakub Vohryzek, et~al.
+\newblock {Modelling low-dimensional interacting brain networks reveals
+  organising principle in human cognition}.
+\newblock \emph{Network Neuroscience}, 9:\penalty0 661--681, 2025.
+\newblock \doi{10.1162/netn_a_00434}.
+
+\bibitem[Lynn et~al.(2022)Lynn, Holmes, Bialek, and Schwab]{lynn2022}
+Christopher~W. Lynn, Caroline~M. Holmes, William Bialek, and David~J. Schwab.
+\newblock {Decomposing the Local Arrow of Time in Interacting Systems}.
+\newblock \emph{Physical Review Letters}, 129\penalty0 (11):\penalty0 118101,
+  2022.
+\newblock \doi{10.1103/PhysRevLett.129.118101}.
+
+\bibitem[Aguilera et~al.(2026)Aguilera, Ito, and Kolchinsky]{aguilera2025}
+Miguel Aguilera, Sosuke Ito, and Artemy Kolchinsky.
+\newblock {Inferring entropy production in many-body systems using
+  nonequilibrium maximum entropy}.
+\newblock \emph{Physical Review Letters}, 136:\penalty0 077101, 2026.
+\newblock \doi{10.1103/xgkj-dxzh}.
+
+\bibitem[Ishihara and Shimazaki(2025)]{ishihara2025}
+Ken Ishihara and Hideaki Shimazaki.
+\newblock {State-space kinetic Ising model reveals task-dependent entropy flow
+  in sparsely active nonequilibrium neuronal dynamics}.
+\newblock \emph{Nature Communications}, 16, 2025.
+\newblock \doi{10.1038/s41467-025-66669-w}.
+
+\bibitem[Shi and Lynn(2026)]{shi2026_prr}
+Kaiyue Shi and Christopher~W. Lynn.
+\newblock {Irreversible behavior and neural activity in the hippocampus}.
+\newblock \emph{Physical Review Research}, 8:\penalty0 033315, 2026.
+\newblock \doi{10.1103/s4dl-xg31}.
+
+\bibitem[Elpelt et~al.(2026)Elpelt, Wehrheim, and Kaschube]{elpelt2026_cosyne}
+Jonas Elpelt, Maren Wehrheim, and Matthias Kaschube.
+\newblock {Area-specific signatures of time-irreversibility in spontaneous
+  neural activity of the mouse brain}.
+\newblock Computational and Systems Neuroscience (COSYNE 2026), Abstract 1-091,
+  2026.
+
+\bibitem[Niell and Stryker(2010)]{niell2010}
+Cristopher~M. Niell and Michael~P. Stryker.
+\newblock {Modulation of visual responses by behavioral state in mouse visual
+  cortex}.
+\newblock \emph{Neuron}, 65\penalty0 (4):\penalty0 472--479, 2010.
+\newblock \doi{10.1016/j.neuron.2010.01.033}.
+
+\bibitem[Vinck et~al.(2015)Vinck, Batista-Brito, Knoblich, and
+  Cardin]{vinck2015}
+Martin Vinck, Renata Batista-Brito, Ulf Knoblich, and Jessica~A. Cardin.
+\newblock {Arousal and locomotion make distinct contributions to cortical
+  activity patterns and visual encoding}.
+\newblock \emph{Neuron}, 86\penalty0 (3):\penalty0 740--754, 2015.
+\newblock \doi{10.1016/j.neuron.2015.03.028}.
+
+\bibitem[Stringer et~al.(2019{\natexlab{a}})Stringer, Pachitariu, Steinmetz,
+  Reddy, Carandini, and Harris]{stringer2019_science}
+Carsen Stringer, Marius Pachitariu, Nicholas Steinmetz, Charu~Bai Reddy, Matteo
+  Carandini, and Kenneth~D. Harris.
+\newblock {Spontaneous behaviors drive multidimensional, brainwide activity}.
+\newblock \emph{Science}, 364\penalty0 (6437):\penalty0 255,
+  2019{\natexlab{a}}.
+\newblock \doi{10.1126/science.aav7893}.
+
+\bibitem[Shi et~al.(2025)Shi, Zeraati, International Brain~Laboratory, Levina,
+  and Engel]{shi2025}
+Yan-Liang Shi, Roxana Zeraati, The International Brain~Laboratory, Anna Levina,
+  and Tatiana~A Engel.
+\newblock {Brain-wide organization of intrinsic timescales at single-neuron
+  resolution}.
+\newblock \emph{Preprint}, 2025.
+\newblock \doi{10.1101/2025.08.30.673281}.
+
+\bibitem[Oh et~al.(2014)Oh, Harris, Ng, Winslow, Cain, Mihalas, et~al.]{oh2014}
+Seung~Wook Oh, Julie~A. Harris, Lydia Ng, Brent Winslow, Nicholas Cain, Stefan
+  Mihalas, et~al.
+\newblock {A mesoscale connectome of the mouse brain}.
+\newblock \emph{Nature}, 508:\penalty0 207--214, 2014.
+\newblock \doi{10.1038/nature13186}.
+
+\bibitem[Harris et~al.(2019)Harris, Mihalas, Hirokawa, Whitesell, Choi,
+  Bernard, et~al.]{harris2019}
+Julie~A. Harris, Stefan Mihalas, Karla~E. Hirokawa, Jennifer~D. Whitesell,
+  Hannah Choi, Amy Bernard, et~al.
+\newblock {Hierarchical organization of cortical and thalamic connectivity}.
+\newblock \emph{Nature}, 575:\penalty0 195--202, 2019.
+\newblock \doi{10.1038/s41586-019-1716-z}.
+
+\bibitem[Stringer et~al.(2019{\natexlab{b}})Stringer, Pachitariu, Steinmetz,
+  Carandini, and Harris]{stringer2019}
+Carsen Stringer, Marius Pachitariu, Nicholas Steinmetz, Matteo Carandini, and
+  Kenneth~D. Harris.
+\newblock {High-dimensional geometry of population responses in visual cortex}.
+\newblock \emph{Nature}, 571:\penalty0 361--365, 2019{\natexlab{b}}.
+\newblock \doi{10.1038/s41586-019-1346-5}.
+
+\bibitem[Pospisil and Pillow(2025)]{pospisil2025}
+Dean~A. Pospisil and Jonathan~W. Pillow.
+\newblock {Revisiting the high-dimensional geometry of population responses in
+  the visual cortex}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 122, 2025.
+\newblock \doi{10.1073/pnas.2506535122}.
+
+\bibitem[Tatsukawa and Teramae(2025)]{tatsukawa2025}
+Tsuyoshi Tatsukawa and Jun-nosuke Teramae.
+\newblock {The cortical critical power law balances energy and information in
+  an optimal fashion}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 122, 2025.
+\newblock \doi{10.1073/pnas.2418218122}.
+
+\bibitem[Azabou et~al.(2023)Azabou, Arora, Ganesh, Mao, Nachimuthu, Mendelson,
+  et~al.]{azabou2023_poyo}
+Mehdi Azabou, Vinam Arora, Venkataramana Ganesh, Ximeng Mao, Santosh
+  Nachimuthu, Michael~J. Mendelson, et~al.
+\newblock {A Unified, Scalable Framework for Neural Population Decoding}.
+\newblock \emph{arXiv preprint arXiv:2310.16046}, 2023.
+\newblock \doi{10.48550/arXiv.2310.16046}.
+
+\bibitem[Zhang et~al.(2025)Zhang, Wang, Azabou, Andre, Wang, Lyu,
+  et~al.]{neds2025}
+Yizi Zhang, Yanchen Wang, Mehdi Azabou, Alexandre Andre, Zixuan Wang, Hanrui
+  Lyu, et~al.
+\newblock {Neural Encoding and Decoding at Scale}.
+\newblock \emph{arXiv preprint arXiv:2504.08201}, 2025.
+\newblock \doi{10.48550/arXiv.2504.08201}.
+
+\bibitem[Laboratory et~al.(2025{\natexlab{a}})Laboratory, Meshulam, Angelaki,
+  Benson, McRoberts, Noel, et~al.]{ibl_bwm2025}
+International~Brain Laboratory, Leenoy Meshulam, Dora Angelaki, Julius Benson,
+  Isaiah McRoberts, Jean-Paul Noel, et~al.
+\newblock {A brain-wide map of neural activity during complex behaviour}.
+\newblock \emph{Nature}, 645:\penalty0 177--191, 2025{\natexlab{a}}.
+\newblock \doi{10.1038/s41586-025-09235-0}.
+
+\bibitem[Laboratory et~al.(2025{\natexlab{b}})Laboratory, Banga, Benson,
+  Bhagat, Biderman, Birman, et~al.]{banga2025}
+International~Brain Laboratory, Kush Banga, Julius Benson, Jai Bhagat, Dan
+  Biderman, Daniel Birman, et~al.
+\newblock {Reproducibility of in vivo electrophysiological measurements in
+  mice}.
+\newblock \emph{eLife}, 13, 2025{\natexlab{b}}.
+\newblock \doi{10.7554/eLife.100840}.
+
+\bibitem[Siegle et~al.(2021)Siegle, Jia, Durand, Gale, Bennett, Graddis,
+  et~al.]{siegle2021}
+Joshua~H. Siegle, Xiaoxuan Jia, Séverine Durand, Sam Gale, Corbett Bennett,
+  Nile Graddis, et~al.
+\newblock {Survey of spiking in the mouse visual system reveals functional
+  hierarchy}.
+\newblock \emph{Nature}, 592:\penalty0 86--92, 2021.
+\newblock \doi{10.1038/s41586-020-03171-x}.
+
+\bibitem[GrandPre et~al.(2024)GrandPre, Teza, and Bialek]{grandpre2024}
+Trevor GrandPre, Gianluca Teza, and William Bialek.
+\newblock {Direct estimates of irreversibility from time series}.
+\newblock \emph{arXiv preprint arXiv:2412.19772}, 2024.
+\newblock \doi{10.48550/arXiv.2412.19772}.
+
+\bibitem[Barato and Seifert(2015)]{barato2015}
+Andre~C. Barato and Udo Seifert.
+\newblock {Thermodynamic Uncertainty Relation for Biomolecular Processes}.
+\newblock \emph{Physical Review Letters}, 114, 2015.
+\newblock \doi{10.1103/PhysRevLett.114.158101}.
+
+\bibitem[Gingrich et~al.(2016)Gingrich, Horowitz, Perunov, and
+  England]{gingrich2016}
+Todd~R. Gingrich, Jordan~M. Horowitz, Nikolay Perunov, and Jeremy~L. England.
+\newblock {Dissipation Bounds All Steady-State Current Fluctuations}.
+\newblock \emph{Physical Review Letters}, 116, 2016.
+\newblock \doi{10.1103/PhysRevLett.116.120601}.
+
+\bibitem[Dechant and Sasa(2018)]{dechant2018}
+Andreas Dechant and Shin-ichi Sasa.
+\newblock {Current fluctuations and transport efficiency for general Langevin
+  systems}.
+\newblock \emph{Journal of Statistical Mechanics: Theory and Experiment},
+  2018:\penalty0 063209, 2018.
+\newblock \doi{10.1088/1742-5468/aac91a}.
+
+\end{thebibliography}
 \end{document}
