@@ -12,7 +12,7 @@ We map empirical finite-lag Gaussian pair time-reversal asymmetry (ΔA_τ, τ = 
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_mouse-spiking-time-asymmetry/tree/main/lean (checked with lake comparator and nanoda 0.4.32). Propositions 1 and 2, Proposition 3(b) and (c), and the claims of the setup in Section 2 are proved (56 theorems), and no result of the literature is assumed. In Propositions 1(b) and 3(c) the stationary Ornstein–Uhlenbeck process is given by its second-order properties, not by its stochastic differential equation. Not formalized: Proposition 3(a), a cited theorem that serves only as motivation; the simulations and numerical checks; and the empirical results.
+Lean 4 source: https://github.com/david44hello/paper_mouse-spiking-time-asymmetry/tree/main/lean (checked with lake comparator and nanoda 0.4.32). Propositions 1 and 2, Proposition 3(b) and (c), and the claims of the setup in Section 2 are proved (56 theorems), and no result of the literature is assumed. Scope note on Proposition 1(c): Lean proves reversal equivariance of separate endpoint centering for the three-bin, two-dimensional fit with ridge I/4 (the general statement takes equivariance as a premise), and the pooled-mean calculation assumes the fit is unchanged when all residual signs are reversed. In Propositions 1(b) and 3(c) the stationary Ornstein–Uhlenbeck process is given by its second-order properties, not by its stochastic differential equation. Not formalized: Proposition 3(a), a cited theorem that serves only as motivation; the simulations and numerical checks; and the empirical results.
 
 Theorem numbers as in version 3 of the paper.
 

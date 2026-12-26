@@ -16,7 +16,7 @@ Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_mouse-sp
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_mouse-spiking-time-asymmetry).
 
-This folder proves in Lean 4, with Lean's mathematical library, the mathematical results of Section 2 of the paper: Propositions 1, 2, 3(b) and 3(c), the counterexamples that bound their scope, and the finite-lag and mixture counterexamples of the setup. Every theorem is proved outright: it uses only Lean's three standard axioms, and its hypotheses are exactly those in its statement. Proposition 3(a), a known theorem that the paper cites as motivation and does not use, is not formalized, nor are the empirical results.
+This folder proves in Lean 4, with Lean's mathematical library, the mathematical results of Section 2 of the paper: Propositions 1, 2, 3(b) and 3(c), the counterexamples that bound their scope, and the finite-lag and mixture counterexamples of the setup. Every theorem uses only Lean's three standard axioms, with no result of the literature assumed. For Proposition 1(c), Lean proves reversal equivariance of separate endpoint centering for the three-bin, two-dimensional fit with ridge I/4 (the general statement takes equivariance as a premise), and the pooled-mean calculation assumes the fit is unchanged when all residual signs are reversed. Proposition 3(a), a known theorem that the paper cites as motivation and does not use, is not formalized, nor are the empirical results.
 
 The one file with open proofs is `Challenge.lean`. It repeats the definitions and states the theorems for an independent check with `lake comparator`.
 
